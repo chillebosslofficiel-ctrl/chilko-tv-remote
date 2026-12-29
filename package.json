@@ -1,0 +1,11 @@
+{
+  "name": "chilko-tv-remote",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chilko TV iPhone web remote and Web Clip profile generator",
+  "scripts": {
+    "profile": "node generate-remote-profile.js",
+    "dev": "node dev-server.js",
+    "test": "node --test"
+  }
+}

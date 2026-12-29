@@ -1,0 +1,28 @@
+# Chilko TV Remote
+
+Télécommande web tactile pour Chilko TV sur iPhone, plus générateur de profil WebClip iOS.
+
+## Connexion
+
+La télécommande fonctionne au mieux à l’adresse `/remote/index.html` servie par l’application Windows. Scannez le QR affiché sur le téléviseur; l’adresse et le jeton d’association sont alors renseignés automatiquement. Sinon, entrez l’IP LAN du PC et utilisez le jeton d’association de la session.
+
+Le PC et l’iPhone doivent être sur le **même Wi-Fi** (ou le même partage de connexion). Autorisez le port **8787** du serveur Chilko TV dans le pare-feu Windows sur les réseaux privés.
+
+GitHub Pages sert la page HTTPS; après saisie de l’adresse IPv4 du PC et du jeton affiché à l’écran, le bouton **Connecter** ouvre le point d’accès HTTP local du PC. Ce changement d’origine permet au WebSocket local de fonctionner sans tenter une connexion `ws://` bloquée depuis une page HTTPS. Le PC doit être allumé et accessible sur le réseau.
+
+## Profil iPhone
+
+Une fois Pages activé, fournissez l’URL publique exacte au générateur :
+
+```powershell
+$env:CHILKO_REMOTE_URL = "https://VOTRE_COMPTE.github.io/chilko-tv-remote/"
+npm run profile
+```
+
+La tâche VS Code demande l’URL; le script accepte aussi un argument direct : `node generate-remote-profile.js https://VOTRE_COMPTE.github.io/chilko-tv-remote/`. Le profil `chilko-tv-remote.mobileconfig` installe un WebClip plein écran nommé **Chilko TV Remote**. Si `icon.png` est présent, il est incorporé en base64. Les deux UUID sont générés de nouveau à chaque génération.
+
+Dans VS Code, utilisez les tâches **Chilko Remote: Générer le profil mobileconfig** et **Chilko Remote: Tester en local**. La tâche de test sert la page statique sur le port 4173; la connexion à la télécommande nécessite néanmoins l’application Windows sur le port 8787.
+
+## Licence
+
+MIT — voir [LICENSE](LICENSE).

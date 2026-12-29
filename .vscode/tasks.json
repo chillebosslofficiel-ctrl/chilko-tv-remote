@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Chilko Remote: Générer le profil mobileconfig",
+      "type": "shell",
+      "command": "node",
+      "args": ["generate-remote-profile.js", "${input:pagesUrl}"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Chilko Remote: Tester en local",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "dev"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "pagesUrl",
+      "type": "promptString",
+      "description": "URL HTTPS finale du site Chilko TV Remote",
+      "default": "https://VOTRE_COMPTE.github.io/chilko-tv-remote/"
+    }
+  ]
+}
