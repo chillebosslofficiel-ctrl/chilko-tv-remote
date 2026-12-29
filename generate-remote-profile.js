@@ -2,7 +2,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 
-const outputPath = path.join(__dirname, 'chilko-tv-remote.mobileconfig');
+const outputPath = process.env.CHILKO_PROFILE_OUTPUT
+  ? path.resolve(process.env.CHILKO_PROFILE_OUTPUT)
+  : path.join(__dirname, 'chilko-tv-remote.mobileconfig');
 const profileUrl = process.argv[2] || process.env.CHILKO_REMOTE_URL || 'https://chillebosslofficiel-ctrl.github.io/chilko-tv-remote/';
 const iconPath = path.join(__dirname, 'icon.png');
 const payloadUuid = crypto.randomUUID().toUpperCase();

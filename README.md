@@ -10,6 +10,8 @@ Le PC et l’iPhone doivent être sur le **même Wi-Fi** (ou le même partage de
 
 GitHub Pages sert la page HTTPS; après saisie de l’adresse IPv4 du PC et du jeton affiché à l’écran, le bouton **Connecter** ouvre le point d’accès HTTP local du PC. Ce changement d’origine permet au WebSocket local de fonctionner sans tenter une connexion `ws://` bloquée depuis une page HTTPS. Le PC doit être allumé et accessible sur le réseau.
 
+La télécommande comprend aussi un pavé directionnel qui envoie des événements clavier au lecteur actif, des commandes média, le lancement direct des plateformes et un champ de saisie de texte pour la recherche active. Les raccourcis affichent les favicons téléchargés et versionnés dans `assets/logos/`.
+
 ## Profil iPhone
 
 Le générateur utilise directement l’URL GitHub Pages du projet :
