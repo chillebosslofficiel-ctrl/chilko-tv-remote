@@ -1,10 +1,51 @@
 <!doctype html>
 <html lang="fr">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#090a12"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Chilko Remote"><title>Chilko TV Remote</title><link rel="stylesheet" href="style.css"></head>
-<body><main class="remote"><header><div class="brand"><span class="mark">C</span><span>Chilko <b>TV</b></span></div><span class="status" id="status"><i></i><span>Déconnecté</span></span></header>
-<section class="pair"><label for="host">Adresse IP du PC</label><div class="hostline"><input id="host" inputmode="decimal" autocomplete="url" placeholder="192.168.1.20"><button id="connect">Connecter</button></div><label for="pair-token">Jeton affiché sur Chilko TV</label><div class="tokenline"><input id="pair-token" autocomplete="off" placeholder="Jeton d’association"></div><small>Port <b id="server-port">8787</b> · même réseau Wi-Fi</small></section>
-<section class="dpad" aria-label="Pavé directionnel"><button class="up" data-key="up" aria-label="Haut">⌃</button><button class="left" data-key="left" aria-label="Gauche">‹</button><button class="ok" data-key="ok">OK</button><button class="right" data-key="right" aria-label="Droite">›</button><button class="down" data-key="down" aria-label="Bas">⌄</button></section>
-<section class="actions"><button data-key="back">↶ <span>Retour</span></button><button data-key="home">⌂ <span>Accueil</span></button></section>
-<section class="media"><button data-media="playPause" aria-label="Lecture pause">▶Ⅱ</button><button data-media="volumeDown" aria-label="Baisser le volume">−</button><button data-media="mute" aria-label="Muet">◖</button><button data-media="volumeUp" aria-label="Augmenter le volume">＋</button></section>
-<form class="text-entry" id="text-form"><label for="text-input">Saisir dans la recherche active</label><div><input id="text-input" maxlength="500" autocomplete="off" placeholder="Rechercher…"><button type="submit" aria-label="Envoyer le texte">Envoyer</button></div></form>
-<section class="apps"><h2>Lancer une app</h2><div><button data-launch="youtube"><img src="assets/logos/youtube.png" alt="">YouTube</button><button data-launch="netflix"><img src="assets/logos/netflix.png" alt="">Netflix</button><button data-launch="prime"><img src="assets/logos/prime.png" alt="">Prime Video</button><button data-launch="disney"><img src="assets/logos/disney.png" alt="">Disney+</button><button data-launch="twitch"><img src="assets/logos/twitch.png" alt="">Twitch</button></div></section><p class="message" id="message" aria-live="polite"></p><footer>Votre téléphone et votre PC doivent être sur le même Wi-Fi.</footer></main><script src="app.js"></script></body></html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#090a12">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Chilko TV Remote">
+  <title>Chilko TV Remote</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="remote">
+  <section class="pair-screen" id="pair-screen">
+    <div class="brand"><span class="mark">C</span><span>Chilko <b>TV</b></span></div>
+    <div class="pair-card">
+      <p class="eyebrow">ASSOCIATION</p><h1>Connecter Chilko TV</h1>
+      <label>Adresse IP du PC<input id="host" inputmode="decimal" autocomplete="url" placeholder="192.168.1.20"></label>
+      <label>Jeton affiché sur le PC<input id="pair-token" autocomplete="off" placeholder="Jeton d’association"></label>
+      <small>Port <b id="server-port">8787</b> · même réseau Wi-Fi</small>
+      <button id="connect" class="connect">Connecter</button>
+      <p class="message" id="pair-message" aria-live="polite"></p>
+    </div>
+  </section>
+  <section class="control-screen" id="control-screen" hidden>
+    <header><div class="brand"><span class="mark">C</span><span>Chilko <b>TV</b></span></div><span class="status" id="status"><i></i><span>Déconnecté</span></span></header>
+    <div class="modebar"><button id="tv-mode" class="active">TV</button><button id="game-mode">Manette</button></div>
+    <div id="tv-mode-view">
+      <section class="top-actions"><button data-key="power">⏻ <span>PWR</span></button><button data-key="guide">▦ <span>Guide</span></button><button data-key="menu">☰ <span>Menu</span></button><button data-key="info">ⓘ <span>Info</span></button></section>
+      <section class="dpad" aria-label="Pavé directionnel"><button class="up" data-key="up">⌃</button><button class="left" data-key="left">‹</button><button class="ok" data-key="ok">OK</button><button class="right" data-key="right">›</button><button class="down" data-key="down">⌄</button></section>
+      <section class="nav-actions"><button data-key="back">↶ <span>Retour</span></button><button data-key="home">⌂ <span>Accueil</span></button></section>
+      <section class="channel-volume"><button data-key="channelUp">CH +</button><button data-key="channelDown">CH −</button><button data-media="volumeUp">VOL +</button><button data-media="volumeDown">VOL −</button><button data-media="mute">Muet</button></section>
+      <section class="media"><button data-media="previous">|◀</button><button data-media="playPause">▶Ⅱ</button><button data-media="next">▶|</button></section>
+      <section class="colors"><button data-key="red" class="red"></button><button data-key="green" class="green"></button><button data-key="yellow" class="yellow"></button><button data-key="blue" class="blue"></button></section>
+      <form class="text-entry" id="text-form"><label for="text-input">Recherche TV</label><div><input id="text-input" maxlength="500" autocomplete="off" placeholder="Rechercher…"><button type="submit">Envoyer</button><button type="button" id="keyboard-open" data-key="search">⌨</button></div></form>
+      <section class="apps"><h2>Applications</h2><div>
+        <button data-launch="youtube"><img src="assets/logos/youtube.png" alt="">YouTube</button><button data-launch="netflix"><img src="assets/logos/netflix.png" alt="">Netflix</button><button data-launch="prime"><img src="assets/logos/prime.png" alt="">Prime</button><button data-launch="disney"><img src="assets/logos/disney.png" alt="">Disney+</button><button data-launch="twitch"><img src="assets/logos/twitch.png" alt="">Twitch</button><button data-launch="pluto"><img src="assets/logos/pluto.png" alt="">Pluto</button><button data-launch="apple"><img src="assets/logos/apple.png" alt="">Apple TV+</button><button data-launch="spotify"><img src="assets/logos/spotify.png" alt="">Spotify</button>
+      </div></section>
+      <section class="games"><h2>Jeux locaux</h2><div id="game-list"></div></section>
+    </div>
+    <div id="game-mode-view" hidden>
+      <section class="game-dpad dpad"><button class="up" data-key="up">▲</button><button class="left" data-key="left">◀</button><button class="ok" data-key="ok">A</button><button class="right" data-key="right">▶</button><button class="down" data-key="down">▼</button></section>
+      <section class="game-actions"><button data-key="ok">A</button><button data-key="back">B</button><button data-key="menu">X</button><button data-key="info">Y</button></section>
+    </div>
+    <p class="message" id="message" aria-live="polite"></p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -12,7 +12,7 @@
       <key>PayloadDisplayName</key><string>Chilko TV Remote</string>
       <key>PayloadIdentifier</key><string>tv.chilko.remote.webclip</string>
       <key>PayloadType</key><string>com.apple.webClip.managed</string>
-      <key>PayloadUUID</key><string>E30F8605-A850-4798-95BE-57213B9E1384</string>
+      <key>PayloadUUID</key><string>4C9BC53F-D1CE-40DE-A29E-66D790CCD100</string>
       <key>PayloadVersion</key><integer>1</integer>
       <key>URL</key><string>https://chillebosslofficiel-ctrl.github.io/chilko-tv-remote/</string>
     </dict>
@@ -23,7 +23,7 @@
   <key>PayloadOrganization</key><string>Chilko TV</string>
   <key>PayloadRemovalDisallowed</key><false/>
   <key>PayloadType</key><string>Configuration</string>
-  <key>PayloadUUID</key><string>8BA159E1-C6E4-46FF-9E9C-A1900E4B630E</string>
+  <key>PayloadUUID</key><string>13FB2A69-5AE3-43FE-AE2D-D0B8A781B3F2</string>
   <key>PayloadVersion</key><integer>1</integer>
 </dict>
 </plist>

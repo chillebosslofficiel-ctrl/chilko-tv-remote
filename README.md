@@ -27,3 +27,9 @@ Dans VS Code, utilisez les tâches **Chilko Remote: Générer le profil mobileco
 ## Licence
 
 MIT — voir [LICENSE](LICENSE).
+
+## Version et contrôles
+
+Version actuelle de la télécommande : `1.0.1`.
+
+Le mode TV propose PWR, Guide, Menu, Info, CH+/−, VOL+/−, Muet, pistes, couleurs, applications et saisie de recherche. Le bouton **Manette** bascule vers le D-pad et les boutons A/B/X/Y reliés aux commandes réelles du PC.
