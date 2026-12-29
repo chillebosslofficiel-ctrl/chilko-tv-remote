@@ -3,13 +3,13 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 
 const outputPath = path.join(__dirname, 'chilko-tv-remote.mobileconfig');
-const profileUrl = process.argv[2] || process.env.CHILKO_REMOTE_URL || '';
+const profileUrl = process.argv[2] || process.env.CHILKO_REMOTE_URL || 'https://chillebosslofficiel-ctrl.github.io/chilko-tv-remote/';
 const iconPath = path.join(__dirname, 'icon.png');
 const payloadUuid = crypto.randomUUID().toUpperCase();
 const profileUuid = crypto.randomUUID().toUpperCase();
 const iconPayload = fs.existsSync(iconPath) ? `\n        <key>Icon</key><data>${fs.readFileSync(iconPath).toString('base64')}</data>` : '';
 
-if (!/^https:\/\/[^/]+(?:\/.*)?$/i.test(profileUrl) || profileUrl.includes('VOTRE_COMPTE')) {
+if (!/^https:\/\/[^/]+(?:\/.*)?$/i.test(profileUrl)) {
   throw new Error('Définissez CHILKO_REMOTE_URL avec l’URL HTTPS publique du site avant de générer le profil.');
 }
 

@@ -12,14 +12,13 @@ GitHub Pages sert la page HTTPS; après saisie de l’adresse IPv4 du PC et du j
 
 ## Profil iPhone
 
-Une fois Pages activé, fournissez l’URL publique exacte au générateur :
+Le générateur utilise directement l’URL GitHub Pages du projet :
 
 ```powershell
-$env:CHILKO_REMOTE_URL = "https://VOTRE_COMPTE.github.io/chilko-tv-remote/"
 npm run profile
 ```
 
-La tâche VS Code demande l’URL; le script accepte aussi un argument direct : `node generate-remote-profile.js https://VOTRE_COMPTE.github.io/chilko-tv-remote/`. Le profil `chilko-tv-remote.mobileconfig` installe un WebClip plein écran nommé **Chilko TV Remote**. Si `icon.png` est présent, il est incorporé en base64. Les deux UUID sont générés de nouveau à chaque génération.
+L’URL actuelle est `https://chillebosslofficiel-ctrl.github.io/chilko-tv-remote/`; le script accepte aussi un remplacement avec la variable `CHILKO_REMOTE_URL` ou un argument direct. Le profil `chilko-tv-remote.mobileconfig` installe un WebClip plein écran nommé **Chilko TV Remote**. Si `icon.png` est présent, il est incorporé en base64. Les deux UUID sont générés de nouveau à chaque génération.
 
 Dans VS Code, utilisez les tâches **Chilko Remote: Générer le profil mobileconfig** et **Chilko Remote: Tester en local**. La tâche de test sert la page statique sur le port 4173; la connexion à la télécommande nécessite néanmoins l’application Windows sur le port 8787.
 

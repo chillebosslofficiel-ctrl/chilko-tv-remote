@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>FullScreen</key><true/>
+      <key>IsRemovable</key><true/>
+      <key>Label</key><string>Chilko TV Remote</string>
+      <key>PayloadDescription</key><string>Raccourci WebClip vers Chilko TV Remote</string>
+      <key>PayloadDisplayName</key><string>Chilko TV Remote</string>
+      <key>PayloadIdentifier</key><string>tv.chilko.remote.webclip</string>
+      <key>PayloadType</key><string>com.apple.webClip.managed</string>
+      <key>PayloadUUID</key><string>6BA6FA7A-273D-4833-9019-6E2CAE2083EA</string>
+      <key>PayloadVersion</key><integer>1</integer>
+      <key>URL</key><string>https://chillebosslofficiel-ctrl.github.io/chilko-tv-remote/</string>
+    </dict>
+  </array>
+  <key>PayloadDescription</key><string>Installe le raccourci plein écran Chilko TV Remote.</string>
+  <key>PayloadDisplayName</key><string>Chilko TV Remote</string>
+  <key>PayloadIdentifier</key><string>tv.chilko.remote.profile</string>
+  <key>PayloadOrganization</key><string>Chilko TV</string>
+  <key>PayloadRemovalDisallowed</key><false/>
+  <key>PayloadType</key><string>Configuration</string>
+  <key>PayloadUUID</key><string>E76846EF-F7EB-4CD3-85BE-15281F4F231E</string>
+  <key>PayloadVersion</key><integer>1</integer>
+</dict>
+</plist>

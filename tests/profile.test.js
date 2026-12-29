@@ -27,8 +27,8 @@ test('profile generator emits a WebClip payload with fresh UUIDs', () => {
   }
 });
 
-test('profile generator rejects a missing website URL', () => {
-  const result = spawnSync(process.execPath, [path.join(__dirname, '..', 'generate-remote-profile.js')], {
+test('profile generator rejects a non-HTTPS website URL', () => {
+  const result = spawnSync(process.execPath, [path.join(__dirname, '..', 'generate-remote-profile.js'), 'http://example.com/'], {
     env: { ...process.env, CHILKO_REMOTE_URL: '' },
     encoding: 'utf8'
   });

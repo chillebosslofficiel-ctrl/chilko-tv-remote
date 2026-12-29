@@ -24,7 +24,7 @@
       "id": "pagesUrl",
       "type": "promptString",
       "description": "URL HTTPS finale du site Chilko TV Remote",
-      "default": "https://VOTRE_COMPTE.github.io/chilko-tv-remote/"
+      "default": "https://chillebosslofficiel-ctrl.github.io/chilko-tv-remote/"
     }
   ]
 }
